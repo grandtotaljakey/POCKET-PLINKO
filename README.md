@@ -1,1 +1,12 @@
-# POCKET-PLINKO
+# Pocket Plinko
+
+A mobile-first, mechanical arcade score challenge. Aim a ball and drop it through a physical board. Unique peg hits earn points, special pegs charge or boost the ball, and the landing slot multiplies its score. Clear round targets and select one of 15 permanent parts. Missing a target lets you retry with your parts intact. No real money, wagers, paid items, ads, external assets, or dependencies.
+
+## Play
+Enable GitHub Pages in repository Settings → Pages → Deploy from a branch → main → /(root). Open the published site on Safari and optionally use Share → Add to Home Screen. Alternatively run index.html directly in a desktop browser. Offline support uses a service worker and requires a successful first load over HTTPS; local saves depend on browser storage.
+
+## Controls
+Drag on the board to aim; tap Drop ball. Desktop: arrows and Space. Tap fitted parts for descriptions. The round score is the sum of each ball's raw points × charge × landing slot multiplier.
+
+## Testing and limitations
+156 simulated drops across 24 seeds were checked for completion and finite positive scores, including upgraded runs, save/restore equivalence, round completion, upgrade selection and retry transitions. Maximum observed duration was 8.85 seconds of simulation. Actual rendering, touch ergonomics, service worker behavior, iPhone Safari performance and long-run balance are not yet tested. All graphics are drawn with Canvas and CSS. Mid-drop reloads restore the previous settled checkpoint.
