@@ -18,6 +18,11 @@ Every cleared round credits 36% of its target plus 10% of excess score, capped a
 
 V6 migration retains the current round but restarts its score and drops, reduces part ranks and wallet to a round-appropriate budget, and backs up the previous checkpoint locally. Copies inherit 65% of the parent score weight. Charge has logarithmic diminishing returns. Theme and sound settings persist separately. Reset progress is available from the main screen and between-round menus, requires confirmation, and preserves those preferences. The sound engine synthesizes short collision plucks and special tones using Web Audio; iOS requires an initial touch to enable playback.
 
+## V7: Pocket workshop
+The main screen uses the dynamic viewport height, with a flexible board and paginated build details. Workshop stock consists of up to three randomly selected eligible parts, at most two purchases, and one optional reroll before buying. Stock, purchases and reroll usage persist across reloads. The photo-ball button opens a local image picker on first use and then toggles the circular photo skin, including on Echo copies. The cropped image stays in browser storage and is not uploaded to GitHub. The ? menu lets players change the photo. V6 save format and scoring are preserved.
+
+35 automated shop scenarios checked stock restrictions, reroll restrictions, duplicate purchases, purchase limits, save/restore and advancing rounds. Browser layout and photo picker still require iPhone verification.
+
 ## Testing
 V6 final revision: 351 simulated drops across four purchase strategies (Echo, charge, bonus, mixed); all four completed round 12, with three retries total. Round-10 scores were 1.28–2.04 times target. Tested round rewards, save restoration, and migration of an overpowered round-10 checkpoint. No claim of full late-game balance or iPhone performance verification.
 
