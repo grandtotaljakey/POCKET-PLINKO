@@ -23,6 +23,11 @@ The main screen uses the dynamic viewport height, with a flexible board and pagi
 
 35 automated shop scenarios checked stock restrictions, reroll restrictions, duplicate purchases, purchase limits, save/restore and advancing rounds. Browser layout and photo picker still require iPhone verification.
 
+## V8: Cursed parts and photo editor
+47 total parts (32 new). Each powered color has exclusive alternative abilities: amber Echo/Brasswork/Prism; blue Rebound/Slingshot/Cushion; green Battery/Mint/Overgrowth/Emerald/Antidote. Seven cursed parts add persistent Tax, Drain or Fracture pegs in exchange for bonuses; at most 12 curse pegs, and purchases exceeding that limit are blocked. Purifier, Revenge and Antidote interact with curses. Shop and draft offer some fitted parts to support specialization; shop retains three offers, two purchases and one reroll. Savings and Devil’s Deal increase the base reward by up to 30% combined. Re-enabling a photo ball offers keep current or choose new. The crop editor supports drag, zoom and recenter; only the chosen crop is stored locally.
+
+Testing: 64 individual-upgrade test drops, 283 final progression-test drops, 50 direct mechanics and save assertions. Echo and charge strategies cleared 10 rounds; mint and emerald strategies stalled after rounds 5 and 7 within the three-attempt test policy. The expanded pool needs further difficulty testing; no claim of equivalent build strength. Crop editor and viewport layout require actual iPhone testing.
+
 ## Testing
 V6 final revision: 351 simulated drops across four purchase strategies (Echo, charge, bonus, mixed); all four completed round 12, with three retries total. Round-10 scores were 1.28–2.04 times target. Tested round rewards, save restoration, and migration of an overpowered round-10 checkpoint. No claim of full late-game balance or iPhone performance verification.
 
