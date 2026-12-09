@@ -134,7 +134,7 @@ function createEngine(seed=12345){
 }
 (function(){
 'use strict';
-const $=id=>document.getElementById(id),fmt=n=>!Number.isFinite(n)?'∞':Math.abs(n)>=1e7?n.toExponential(2):Math.round(n).toLocaleString('en-US'),dec=n=>Number(n.toFixed(2)).toString(),KEY='pocket-plinko-1';
+const $=id=>document.getElementById(id),fmt=n=>!Number.isFinite(n)?'∞':Math.abs(n)>=1e15?n.toExponential(2):Math.round(n).toLocaleString('en-US'),dec=n=>Number(n.toFixed(2)).toString(),KEY='pocket-plinko-1';
 let dark=false,muted=false;try{const prefs=JSON.parse(localStorage.getItem('pocket-plinko-prefs')||'{}');dark=!!prefs.dark;muted=!!prefs.muted}catch{};
 let e=createEngine(Date.now()),aim=180,stepAcc=0,lastFrame=performance.now(),shown='',manual=false,anim=[],seenEvent=0,displayScore=0,wasRolling=false,saveOK=true,drag=null;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){if(s.version!==6)localStorage.setItem('pocket-plinko-prebalance-backup',JSON.stringify(s));e.restore(s)}}catch{}
