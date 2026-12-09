@@ -1,18 +1,22 @@
 # Pocket Plinko
 
-A mobile-first, colorful flat-design arcade score challenge. Aim along the center launch rail and drop a ball through a physical board. The starting board contains only ordinary pegs; powered colors unlock through fitted parts. Staggered rows reach the side walls to prevent straight edge bypasses. Unique peg hits earn points, special pegs charge or boost the ball, and the landing slot multiplies its score. Clear round targets and select one of 15 permanent parts. Missing a target lets you retry with your parts intact. No real money, wagers, paid items, ads, external assets, or dependencies.
+A mobile-first, colorful arcade score challenge. Aim along the center launch rail and drop discs through a physical board. Unique peg hits earn points; powered pegs and fitted parts modify the score. The landing slot multiplies the result. No real money, wagering, paid items, external assets or dependencies.
 
 ## Play
-Enable GitHub Pages in repository Settings → Pages → Deploy from a branch → main → /(root). Open the published site on Safari and optionally use Share → Add to Home Screen. Alternatively run index.html directly in a desktop browser. Offline support uses a service worker and requires a successful first load over HTTPS; local saves depend on browser storage.
+GitHub Pages: https://grandtotaljakey.github.io/POCKET-PLINKO/
+Open in Safari and optionally add to the home screen. Offline support requires a successful first load over HTTPS. Saves and preferences use local browser storage.
 
-## Controls
-Drag on the board to aim; tap Drop ball. Desktop: arrows and Space. Tap fitted parts for descriptions. The round score is the sum of each ball's raw points × charge × landing slot multiplier.
+## Progression
+Every cleared round credits its earned score to a separate upgrade-point wallet. Choose one free upgrade, then buy additional upgrades or levels from the shop. Wallet points carry over; purchases never reduce the score used to clear a round. Failed rounds can be retried without earning shop points. Prices increase with upgrade levels.
 
-## Board update
-600 additional simulated starting drops across 100 seeds settled successfully; all 100 opening rounds cleared in this sample. Existing saves preserve fitted parts and regenerate the board for the new layout. Use Help > Start new run to reset intentionally.
+- Amber: Echo splits discs OR Brasswork adds points, mutually exclusive for the run.
+- Green: Battery adds charge.
+- Blue: Rebound kicks discs upward.
+- Mutation increases the density of already unlocked powered colors.
+- Echo can trigger repeatedly on distinct pegs, including on descendant discs. The safety cap grows with Echo level and is limited to 128 generated discs per drop.
+- Global combo, scoring and slot upgrades stack with the selected peg build.
 
-## Visual and physics redesign
-Larger discs, smaller pegs, restitution-based momentum transfer, 240 Hz physics substeps, minimal release-position jitter and angled side deflectors replace artificial random collision kicks. The final revision completed 1,440 test drops (1,523 discs with Echo), all 160 initial rounds cleared; mean completion 4.38 seconds, maximum 5.95 seconds, with no stall rescues or timeout settlements. These are simulation tests, not visual iPhone tests. Inspired by the supplied physical Plinko footage and the flat mobile style of Stickman Hook; no copied assets.
+Older saves preserve compatible parts; conflicting amber upgrades are converted into upgrade points. Theme and sound settings persist separately. The sound engine synthesizes short collision plucks and special tones using Web Audio; iOS requires an initial touch to enable playback.
 
-## Testing and limitations
-156 simulated drops across 24 seeds were checked for completion and finite positive scores, including upgraded runs, save/restore equivalence, round completion, upgrade selection and retry transitions. Maximum observed duration was 8.85 seconds of simulation. Actual rendering, touch ergonomics, service worker behavior, iPhone Safari performance and long-run balance are not yet tested. All graphics are drawn with Canvas and CSS. Mid-drop reloads restore the previous settled checkpoint.
+## Testing
+Latest update: 436 simulated drops including 50 opening-round clear/shop transitions, purchase accounting, save/restore and high-level Echo stress tests. Maximum observed 124 discs per drop; longest tested drop 5.76 seconds; no timeout settlements. Prior physics redesign completed 1,440 simulated drops. Browser rendering, actual sound quality, iPhone performance with many discs and long-run economy balance still require device testing. Audio limits concurrent voices to avoid distortion and excessive mobile CPU use.
